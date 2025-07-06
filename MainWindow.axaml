@@ -2,8 +2,143 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
         x:Class="Nue.MainWindow"
-        Title="Nue">
-    Welcome to Avalonia!
+        Title="Nue"
+        Width="600"
+        Height="400"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        SystemDecorations="None"
+        Loaded="Control_OnLoaded">
+    <Border Name="MainBorder"
+            CornerRadius="12"
+            Background="#151515"
+            BorderBrush="Black"
+            BorderThickness="1">
+        <DockPanel>
+            <Border CornerRadius="12,12,0,0"
+                    Background="#202020"
+                    DockPanel.Dock="Top">
+                <Grid Height="36"
+                      ColumnDefinitions="*, Auto">
+                    <TextBlock Text="Nue"
+                               VerticalAlignment="Center"
+                               Margin="12,0"
+                               Foreground="White"
+                               FontWeight="Medium" />
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Right"
+                                Margin="0, 0, 5, 0">
+                        <Button Name="MinimizeButton"
+                                Content="&#xE738;"
+                                FontFamily="Segoe MDL2 Assets"
+                                Width="40"
+                                HorizontalContentAlignment="Center"
+                                Background="Transparent"
+                                Foreground="White"
+                                Cursor="Hand"
+                                Click="MinimizeButton_Click" />
+                        <Button Name="CloseButton"
+                                Content="&#xE711;"
+                                FontFamily="Segoe MDL2 Assets"
+                                Width="40"
+                                HorizontalContentAlignment="Center"
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
+                                Foreground="White"
+                                Cursor="Hand"
+                                Click="CloseButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Panel Margin="10">
+                <Grid x:Name="MainGrid"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      RowDefinitions="Auto, Auto, Auto, Auto, *">
+                    <WrapPanel Grid.Row="0">
+                        <TextBox x:Name="ScoreTextBox"
+                                 Width="150"
+                                 Margin="6"
+                                 Watermark="Score"
+                                 TextChanged="ValidateInput" />
+                        <TextBox x:Name="HighScoreTextBox"
+                                 Width="150"
+                                 Margin="6"
+                                 Watermark="High Score"
+                                 TextChanged="ValidateInput" />
+                        <TextBox x:Name="LivesTextBox"
+                                 Width="150"
+                                 Margin="6"
+                                 Watermark="Lives"
+                                 TextChanged="ValidateInput" />
+                    </WrapPanel>
+                    <WrapPanel Grid.Row="1"
+                               HorizontalAlignment="Center">
+                        <TextBox x:Name="SpellcardsTextBox"
+                                 Width="150"
+                                 Margin="6"
+                                 Watermark="Spell cards"
+                                 TextChanged="ValidateInput" />
+                        <TextBox x:Name="PowerTextBox"
+                                 Width="150"
+                                 Margin="6"
+                                 Watermark="Power"
+                                 TextChanged="ValidateInput" />
+                    </WrapPanel>
+                    <WrapPanel Grid.Row="2"
+                               HorizontalAlignment="Center"
+                               Cursor="Hand">
+                        <CheckBox x:Name="InvincibilityCheckBox"
+                                  Margin="6"
+                                  Foreground="White">
+                            Invincibility
+                        </CheckBox>
+                        <CheckBox x:Name="AutodeathbombCheckBox"
+                                  Margin="6"
+                                  Foreground="White">
+                            Auto deathbomb
+                        </CheckBox>
+                        <CheckBox x:Name="AutocollectCardsCheckBox"
+                                  Margin="6"
+                                  Foreground="White">
+                            Autocollect cards
+                        </CheckBox>
+                        <CheckBox x:Name="GrazeCheckBox"
+                                  Margin="6"
+                                  Foreground="White">
+                            Graze
+                        </CheckBox>
+                    </WrapPanel>
+                    <Button Grid.Row="3"
+                            x:Name="ApplyButton"
+                            HorizontalAlignment="Center"
+                            Background="#353535"
+                            Foreground="White"
+                            Cursor="Hand">
+                        Apply
+                    </Button>
+                </Grid>
+
+                <Grid>
+                    <Label x:Name="StatusLabel"
+                           Content="Status: Idle"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Bottom"
+                           Margin="15"
+                           Foreground="White" />
+                    <Label Content="Made by Samuel Olagunju"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"
+                           Margin="15"
+                           Foreground="White" />
+                </Grid>
+            </Panel>
+        </DockPanel>
+    </Border>
 </Window>
