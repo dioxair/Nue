@@ -21,19 +21,32 @@
 
     public class BytePatches
     {
-        // nop conditional
+        /// <summary>
+        /// nop conditional
+        /// </summary>
         public static byte[] AutoDeathbomb = [ 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 ];
 
-        // make "no collision" detections for bullets always call sub_4391C0 (which adds to graze counter)
+        /// <summary>
+        /// make "no collision" detections for bullets always call sub_4391C0 (which adds to graze counter)
+        /// </summary>
+        /// <remarks>
+        /// 0x00 is the actual byte that performs this, the rest are just filler bytes
+        /// </remarks>
         public static byte[] GrazeAllBullets = [ 0x83, 0xF8, 0x00, 0x75];
 
-        // nop conditional
+        /// <summary>
+        /// nop conditional
+        /// </summary>
         public static byte[] AutocollectItems = [ 0x90, 0x90 ];
 
-        // immediate return for bullet damage function
+        /// <summary>
+        /// immediate return for bullet damage function
+        /// </summary>
         public static byte[] BulletInvincibility = [ 0xC3 ];
 
-        // immediate return for general damage function
+        /// <summary>
+        /// immediate return for general damage function
+        /// </summary>
         public static byte[] FullInvincibility = [ 0xC3 ];
     }
 }
