@@ -7,7 +7,7 @@
         public static uint Bombs => 0xB0CA0;
         public static uint BombsPart => 0xB0CA4;
 
-        public static uint Graze => 0xB0CDC;
+        public static uint GrazeNumber => 0xB0CDC;
         public static uint Power => 0xB0C48;
         public static uint HighScore => 0xB0C40;
         public static uint Score => 0xB0C44;
@@ -16,6 +16,8 @@
         public static uint AutocollectItems => 0x25D26;
         public static uint BulletInvincibility => 0x37810;
         public static uint FullInvincibility => 0x38370;
+        public static uint Disable1stGrazeJmp => 0x9C6F;
+        public static uint Disable2ndGrazeJmp => 0x9F5C;
     }
 
     public class BytePatches
@@ -30,6 +32,9 @@
         public static byte[] BulletInvincibility = [ 0xC3 ];
 
         // immediate return for general damage function
-        public static byte[] FullInvincibility = [0xC3];
+        public static byte[] FullInvincibility = [ 0xC3 ];
+
+        // unconditional `jmp` to always skip over graze
+        public static byte[] DisableGrazeJmp = [ 0xEB ];
     }
 }
