@@ -13,14 +13,14 @@ namespace Nue.Utils
 
         public int Score
         {
-            get => GetInteger(Offsets.Score);
-            set => SetInteger(Offsets.Score, value);
+            get => GetInteger(Offsets.Score) * 10;
+            set => SetInteger(Offsets.Score, value / 10);
         }
 
         public int HighScore
         {
-            get => GetInteger(Offsets.HighScore);
-            set => SetInteger(Offsets.HighScore, value);
+            get => GetInteger(Offsets.HighScore * 10);
+            set => SetInteger(Offsets.HighScore, value / 10);
         }
 
         public int Graze
