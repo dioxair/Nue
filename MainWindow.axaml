@@ -61,7 +61,8 @@
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center"
                       RowDefinitions="Auto, Auto, Auto, Auto, *">
-                    <WrapPanel Grid.Row="0">
+                    <WrapPanel Grid.Row="0"
+                               HorizontalAlignment="Center">
                         <TextBox x:Name="ScoreTextBox"
                                  Width="150"
                                  Margin="6"
@@ -109,10 +110,10 @@
                                   Foreground="White">
                             Autocollect cards
                         </CheckBox>
-                        <CheckBox x:Name="GrazeCheckBox"
+                        <CheckBox x:Name="GrazeAllBulletsCheckBox"
                                   Margin="6"
                                   Foreground="White">
-                            Graze
+                            Graze all bullets
                         </CheckBox>
                     </WrapPanel>
                     <Button Grid.Row="3"
