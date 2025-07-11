@@ -11,7 +11,8 @@
         TransparencyLevelHint="Transparent"
         Background="Transparent"
         SystemDecorations="None"
-        Loaded="Control_OnLoaded">
+        Loaded="Control_OnLoaded"
+        Closing="Window_OnClosing">
     <Border Name="MainBorder"
             CornerRadius="12"
             Background="#151515"
@@ -121,7 +122,8 @@
                             HorizontalAlignment="Center"
                             Background="#353535"
                             Foreground="White"
-                            Cursor="Hand">
+                            Cursor="Hand"
+                            Click="ApplyButton_OnClick">
                         Apply
                     </Button>
                 </Grid>

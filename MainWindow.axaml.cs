@@ -8,11 +8,14 @@ using MsBox.Avalonia;
 using MsBox.Avalonia.Base;
 using Avalonia.Threading;
 using System.Text.RegularExpressions;
+using Nue.Utils;
 
 namespace Nue;
 
 public partial class MainWindow : Window
 {
+    private Touhou? _touhou;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -43,6 +46,14 @@ public partial class MainWindow : Window
 
         th12[0].EnableRaisingEvents = true;
         th12[0].Exited += IfTouhouExited;
+
+        _touhou = new Touhou();
+    }
+
+    private void Window_OnClosing(object? sender, WindowClosingEventArgs e)
+    {
+        _touhou?.Dispose();
+        _touhou = null;
     }
 
     private void ValidateInput(object sender, TextChangedEventArgs e)
@@ -59,6 +70,27 @@ public partial class MainWindow : Window
         textBox.SelectionStart = sanitizedInput.Length;
     }
 
+    private void ApplyButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        if (_touhou == null) return;
+
+        TrySet(InvincibilityCheckBox, val =>
+        {
+            _touhou.BulletInvincibility = val;
+            _touhou.FullInvincibility = val;
+        });
+
+        TrySet(AutodeathbombCheckBox, val => _touhou.AutoDeathbomb = val);
+        TrySet(AutocollectCardsCheckBox, val => _touhou.AutocollectItems = val);
+        TrySet(GrazeAllBulletsCheckBox, val => _touhou.GrazeAllBullets = val);
+
+        TryParseAndSet<int>(ScoreTextBox, int.TryParse, val => _touhou.Score = val);
+        TryParseAndSet<int>(HighScoreTextBox, int.TryParse, val => _touhou.HighScore = val);
+        TryParseAndSet<float>(LivesTextBox, float.TryParse, val => _touhou.Lives = val);
+        TryParseAndSet<float>(SpellcardsTextBox, float.TryParse, val => _touhou.Bombs = val);
+        TryParseAndSet<float>(PowerTextBox, float.TryParse, val => _touhou.Power = val);
+    }
+
     private static async void IfTouhouExited(object? sender, EventArgs e)
     {
         await Dispatcher.UIThread.Invoke(async () =>
@@ -71,6 +103,27 @@ public partial class MainWindow : Window
             if (result == ButtonResult.Ok) Environment.Exit(0);
         });
     }
+
+    private void TrySet(CheckBox? box, Action<bool> setter)
+    {
+        if (box?.IsChecked is bool val)
+            setter(val);
+    }
+
+    private void TryParseAndSet<T>(TextBox? box, TryParseHandler<T> parser, Action<T> setter) where T : struct
+    {
+        if (box?.Text is string text && !string.IsNullOrWhiteSpace(text))
+        {
+            string cleaned = RemoveCommasAndPeriodsRegex().Replace(text, "");
+            if (parser(cleaned, out T result))
+                setter(result);
+        }
+    }
+
+    private delegate bool TryParseHandler<T>(string input, out T result);
+
+    [GeneratedRegex(@"[,\.\s]")]
+    private static partial Regex RemoveCommasAndPeriodsRegex();
 
     [GeneratedRegex("[^0-9,.]")]
     private static partial Regex AllowedInputCharactersRegex();

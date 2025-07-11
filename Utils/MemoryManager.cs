@@ -289,6 +289,11 @@ namespace Nue.Utils
             WriteBytes(address, newBytes);
         }
 
+        public bool IsPatched(IntPtr address)
+        {
+            return _patchDictionary.ContainsKey(address);
+        }
+
         /// <summary>
         /// Restores original bytes at a previously patched memory address
         /// </summary>

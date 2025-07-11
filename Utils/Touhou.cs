@@ -192,9 +192,15 @@ namespace Nue.Utils
         {
             IntPtr address = _memoryManager.ResolveAddress(TouhouProcessName, offset);
             if (value)
-                _memoryManager.Patch(address, patchBytes);
+            {
+                if (!_memoryManager.IsPatched(address))
+                    _memoryManager.Patch(address, patchBytes);
+            }
             else
-                _memoryManager.Restore(address);
+            {
+                if (_memoryManager.IsPatched(address))
+                    _memoryManager.Restore(address);
+            }
         }
 
         private int CountDecimalPlaces(string number)
